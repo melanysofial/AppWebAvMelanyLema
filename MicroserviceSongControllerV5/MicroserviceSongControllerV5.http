@@ -1,0 +1,32 @@
+@MicroserviceSongControllerV5_HostAddress = http://localhost:5271
+
+### GET all songs
+GET {{MicroserviceSongControllerV5_HostAddress}}/api/songs
+Accept: application/json
+
+### GET one song (use an ID that exists in TBL_SONG)
+GET {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1
+Accept: application/json
+
+### POST create a song
+POST {{MicroserviceSongControllerV5_HostAddress}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "Adventure",
+  "songPath": "../songFiles/bensound-adventure.mp3",
+  "plays": 0
+}
+
+### PUT update a song (use an ID that exists in TBL_SONG)
+PUT {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1
+Content-Type: application/json
+
+{
+  "songName": "Adventure (Remastered)",
+  "songPath": "../songFiles/bensound-adventure.mp3",
+  "plays": 25
+}
+
+### DELETE a song (use an ID that exists in TBL_SONG)
+DELETE {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1

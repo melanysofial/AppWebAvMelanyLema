@@ -1,0 +1,36 @@
+@MicroserviceSongV5_HostAddress = http://localhost:5263
+
+### Swagger UI (open this URL in a browser)
+GET {{MicroserviceSongV5_HostAddress}}/swagger/index.html
+Accept: text/html
+
+### Get all songs
+GET {{MicroserviceSongV5_HostAddress}}/api/songs
+Accept: application/json
+
+### Get a song by ID
+GET {{MicroserviceSongV5_HostAddress}}/api/songs/1
+Accept: application/json
+
+### Create a song
+POST {{MicroserviceSongV5_HostAddress}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody",
+  "songPath": "/music/bohemian-rhapsody.mp3",
+  "plays": 0
+}
+
+### Update a song
+PUT {{MicroserviceSongV5_HostAddress}}/api/songs/1
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody (Remastered)",
+  "songPath": "/music/bohemian-rhapsody-remastered.mp3",
+  "plays": 25
+}
+
+### Delete a song
+DELETE {{MicroserviceSongV5_HostAddress}}/api/songs/1
